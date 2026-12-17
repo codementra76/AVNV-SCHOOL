@@ -2,6 +2,7 @@ import React from 'react';
 import { ArrowRight, MapPin } from 'lucide-react';
 import { schoolConfig } from '../config/schoolConfig';
 import { useApp } from '../context/AppContext';
+import { assetUrl } from '../utils/assets';
 import { MagneticButton } from './MagneticButton';
 
 export const HeroSection: React.FC = () => {
@@ -22,7 +23,7 @@ export const HeroSection: React.FC = () => {
       {staticPhoto ? (
         <div className="absolute inset-0">
           <img
-            src={staticPhoto}
+            src={staticPhoto.startsWith('http') ? staticPhoto : assetUrl(staticPhoto)}
             alt={schoolConfig.identity.name}
             className="h-full w-full object-cover"
           />

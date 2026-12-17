@@ -3,6 +3,7 @@ import { motion, useReducedMotion } from 'framer-motion';
 import { FileSignature, Quote, UserRound } from 'lucide-react';
 import { schoolConfig } from '../config/schoolConfig';
 import { useApp } from '../context/AppContext';
+import { assetUrl } from '../utils/assets';
 import { SectionHeader } from './SectionHeader';
 
 export const HeadmasterSection: React.FC = () => {
@@ -28,7 +29,11 @@ export const HeadmasterSection: React.FC = () => {
             <div className="flex flex-col items-center text-center md:col-span-4">
               {schoolConfig.headmaster.photoUrl ? (
                 <img
-                  src={schoolConfig.headmaster.photoUrl}
+                  src={
+                    schoolConfig.headmaster.photoUrl.startsWith('http')
+                      ? schoolConfig.headmaster.photoUrl
+                      : assetUrl(schoolConfig.headmaster.photoUrl)
+                  }
                   alt={pick(schoolConfig.headmaster.name)}
                   className="h-44 w-44 rounded-3xl border-2 border-[#D4AF37]/60 object-cover shadow-xl"
                 />

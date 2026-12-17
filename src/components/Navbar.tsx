@@ -5,6 +5,18 @@ import { schoolConfig } from '../config/schoolConfig';
 import { useApp } from '../context/AppContext';
 import { SchoolEmblem } from './SchoolEmblem';
 
+const SECTION_IDS = [
+  'home',
+  'about',
+  'academics',
+  'it-vocational',
+  'faculty',
+  'projects',
+  'achievements',
+  'gallery',
+  'contact',
+] as const;
+
 export const Navbar: React.FC = () => {
   const { language, toggleLanguage, theme, toggleTheme, t } = useApp();
   const [scrolled, setScrolled] = useState(false);
@@ -30,11 +42,11 @@ export const Navbar: React.FC = () => {
     const onScroll = () => {
       setScrolled(window.scrollY > 36);
 
-      const offsets = navLinks.map((item) => {
-        const el = document.getElementById(item.id);
-        if (!el) return { id: item.id, top: Infinity };
+      const offsets = SECTION_IDS.map((id) => {
+        const el = document.getElementById(id);
+        if (!el) return { id, top: Infinity };
         const rect = el.getBoundingClientRect();
-        return { id: item.id, top: Math.abs(rect.top - 110) };
+        return { id, top: Math.abs(rect.top - 110) };
       });
       offsets.sort((a, b) => a.top - b.top);
       if (offsets[0] && offsets[0].top < 600) {

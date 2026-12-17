@@ -3,6 +3,7 @@ import { motion, useReducedMotion } from 'framer-motion';
 import { Award, Compass, Laptop, MapPin, Scale, ShieldCheck, Target } from 'lucide-react';
 import { schoolConfig } from '../config/schoolConfig';
 import { useApp } from '../context/AppContext';
+import { assetUrl } from '../utils/assets';
 import { SectionHeader } from './SectionHeader';
 
 const pillarIcons = [Scale, Award, ShieldCheck, Laptop];
@@ -27,7 +28,7 @@ export const AboutSection: React.FC = () => {
           >
             <div className="relative overflow-hidden rounded-3xl border border-slate-200/80 bg-slate-100 shadow-premium dark:border-white/10 dark:bg-navy-light dark:shadow-premium-dark">
               <img
-                src="/images/campus-exterior.webp"
+                src={assetUrl('images/campus-exterior.webp')}
                 alt="Representative visual of A.V.N (V) M.C.H. School campus"
                 loading="lazy"
                 className="aspect-[16/11] w-full object-cover"

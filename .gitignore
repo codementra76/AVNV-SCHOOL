@@ -10,6 +10,7 @@ dist/
 # Environment & credentials
 .env
 .env.*
+!.env.example
 *.local
 *.pem
 *.key
