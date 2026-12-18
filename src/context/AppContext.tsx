@@ -8,8 +8,6 @@ interface AppContextValue {
   toggleLanguage: () => void;
   theme: ThemeMode;
   toggleTheme: () => void;
-  presentationOpen: boolean;
-  setPresentationOpen: (open: boolean) => void;
   t: ReturnType<typeof getT>;
   pick: (item: BilingualText) => string;
 }
@@ -27,8 +25,6 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
     if (saved === 'dark' || saved === 'light') return saved;
     return 'light';
   });
-
-  const [presentationOpen, setPresentationOpen] = useState(false);
 
   useEffect(() => {
     localStorage.setItem('avn_lang', language);
@@ -59,8 +55,6 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
         toggleLanguage,
         theme,
         toggleTheme,
-        presentationOpen,
-        setPresentationOpen,
         t,
         pick,
       }}

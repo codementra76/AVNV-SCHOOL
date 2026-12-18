@@ -6,39 +6,70 @@ export interface BilingualText {
   te: string;
 }
 
-export interface StatItem {
+export interface ClassStrength {
   id: string;
+  className: string;
   label: BilingualText;
-  verifiedValue: number | null;
-  suffix?: string;
-  note: BilingualText;
-  iconName: string;
+  students: number;
 }
 
-export interface AnnouncementItem {
+export type StaffCategory =
+  | 'School Leadership'
+  | 'Teaching Faculty'
+  | 'Deputation Teachers'
+  | 'Physical Education, Vocational and Special Instructors';
+
+export type FacultyDepartment =
+  | 'All Staff'
+  | 'Leadership'
+  | 'Mathematics'
+  | 'Physical Science'
+  | 'Biological Science'
+  | 'English'
+  | 'Telugu'
+  | 'Hindi'
+  | 'Social Studies'
+  | 'Physical Education'
+  | 'Vocational Education'
+  | 'Special Instructors'
+  | 'Deputation Teachers';
+
+export type StaffVerificationStatus =
+  | 'board-transcribed'
+  | 'expanded-abbreviation'
+  | 'verify-spelling'
+  | 'verified';
+
+export interface StaffMember {
   id: string;
-  category: BilingualText;
-  text: BilingualText;
-  date: string;
-  isDemo: boolean;
+  serialNo: number;
+  name: string;
+  designation: string;
+  department: Exclude<FacultyDepartment, 'All Staff'>;
+  filterDepartments: Exclude<FacultyDepartment, 'All Staff'>[];
+  staffCategory: StaffCategory;
+  photoUrl: string | null;
+  displayOrder: number;
+  verificationStatus: StaffVerificationStatus;
+  reviewNote?: BilingualText;
 }
 
-export interface AcademicProgram {
+export interface AcademicSubject {
   id: string;
   title: BilingualText;
   summary: BilingualText;
   details: BilingualText;
   topics: BilingualText[];
-  mediumNote: BilingualText;
   iconName: string;
-  verifiedStatus: 'confirmed' | 'subject-to-confirmation';
+  status: 'confirmed-highlight' | 'subject-to-confirmation';
 }
 
-export interface ITTopic {
+export interface VocationalArea {
   id: string;
   title: BilingualText;
   description: BilingualText;
-  level: BilingualText;
+  instructorName?: string;
+  status: 'Confirmed Stream' | 'Proposed / Lab Activity';
   iconName: string;
 }
 
@@ -47,24 +78,23 @@ export interface RoadmapStep {
   phase: BilingualText;
   title: BilingualText;
   description: BilingualText;
+  curriculumStatus: 'Suggested Learning Activity' | 'Subject to School Curriculum';
   skills: string[];
 }
 
 export type ProjectCategory =
   | 'All'
+  | 'IT Vocational Student Project'
   | 'Web Development'
-  | 'Artificial Intelligence'
-  | 'Digital Education'
-  | 'Science and Technology'
-  | 'Social Awareness'
-  | 'Innovative Solutions';
+  | 'Digital Education';
 
 export interface StudentProject {
   id: string;
   title: BilingualText;
   category: Exclude<ProjectCategory, 'All'>;
-  status: 'Completed' | 'Proposed / Demonstration';
+  status: 'Completed';
   featured?: boolean;
+  isITVocationalProject: boolean;
   teamName: BilingualText;
   thumbnail: string;
   isRepresentativeImage: boolean;
@@ -77,76 +107,56 @@ export interface StudentProject {
   liveDemoUrl?: string;
 }
 
-export interface FacultyMember {
-  id: string;
-  name: BilingualText;
-  designation: BilingualText;
-  subject: BilingualText;
-  qualifications: BilingualText;
-  bio: BilingualText;
-  isPlaceholder: boolean;
-  isITVocational?: boolean;
-}
-
-export interface FacilityItem {
-  id: string;
-  name: BilingualText;
-  description: BilingualText;
-  image: string;
-  isRepresentativeImage: boolean;
-  confirmationStatus: 'highlight' | 'subject-to-confirmation';
-  iconName: string;
-}
-
-export interface AchievementItem {
+export interface AchievementCategoryInfo {
   id: string;
   category: BilingualText;
-  title: BilingualText;
-  yearOrPeriod: BilingualText;
   description: BilingualText;
-  status: 'Active Exhibition' | 'Awaiting Verified Records';
   iconName: string;
+}
+
+export interface AchievementRecord {
+  id: string;
+  category: string;
+  title: BilingualText;
+  dateOrYear: string;
+  description: BilingualText;
+  verified: boolean;
 }
 
 export type GalleryCategory =
   | 'All'
   | 'School Campus'
   | 'Classrooms'
+  | 'Faculty'
   | 'Computer Laboratory'
+  | 'Robotics Laboratory'
+  | 'Canva Laboratory'
+  | 'Electronics Laboratory'
+  | 'Healthcare Laboratory'
+  | 'Vocational Education'
+  | 'Skill Competitions'
   | 'Student Activities'
   | 'Sports'
   | 'Cultural Events'
-  | 'Independence Day'
-  | 'Republic Day'
-  | 'Project Exhibitions';
+  | 'School Celebrations';
 
 export interface GalleryItem {
   id: string;
   title: BilingualText;
   caption: BilingualText;
-  category: Exclude<GalleryCategory, 'All'>;
+  categories: Exclude<GalleryCategory, 'All'>[];
   image: string;
-  isRepresentative: boolean;
-}
-
-export interface TourStop {
-  id: string;
-  name: BilingualText;
-  subtitle: BilingualText;
-  description: BilingualText;
-  highlights: BilingualText[];
-  image: string;
-  isRepresentative: boolean;
-  is360Available: boolean;
+  isAuthentic: boolean;
 }
 
 export type NoticeCategory =
   | 'All'
-  | 'Latest'
+  | 'Announcements'
   | 'Examinations'
-  | 'Events'
   | 'Holidays'
-  | 'Project Submissions';
+  | 'Circulars'
+  | 'Events'
+  | 'Student Projects';
 
 export interface NoticeItem {
   id: string;
@@ -154,15 +164,6 @@ export interface NoticeItem {
   category: Exclude<NoticeCategory, 'All'>;
   date: string;
   summary: BilingualText;
-  isDemo: boolean;
+  verified: boolean;
   circularContent?: BilingualText;
-}
-
-export interface PresentationSlide {
-  id: number;
-  tag: BilingualText;
-  title: BilingualText;
-  subtitle: BilingualText;
-  points: BilingualText[];
-  highlightMetric?: BilingualText;
 }
